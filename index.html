@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
-<meta name="description" content="自由查看《星际穿越》永恒号的完整环形结构、12 个外环舱段、中央枢纽和四艘停靠飞船。非官方三维研究作品。">
-<title>永恒号 · ENDURANCE V3 — 三维飞船图鉴</title>
+<meta name="description" content="自由查看《星际穿越》永恒号的完整环形结构、12 个外环舱段、中央枢纽和四艘停靠飞船，进入舱内漫游。非官方三维研究作品。">
+<title>永恒号 · ENDURANCE V4 — 三维飞船图鉴</title>
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="stylesheet" href="atlas.css">
 <link rel="modulepreload" href="atlas.js">
@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/fleet.bin" as="fetch" crossorigin>
 </head>
 <body>
-<main id="space" aria-label="永恒号三维交互模型">
+<main id="space" aria-label="永恒号三维交互模型与舱内漫游">
 <canvas id="field" aria-hidden="true"></canvas>
 <canvas id="stage" tabindex="0" aria-label="拖动飞船旋转，滚轮缩放，单击选择，双击表面看微距。也可以通过部件目录选择。" ></canvas>
 <div id="poster" hidden><img src="poster.webp" alt="永恒号航行姿态预览"></div>
@@ -31,9 +31,9 @@
 <div id="index" class="caption">
 <div class="eyebrow"><i></i><span id="code">INTERSTELLAR</span></div>
 <h1 id="name">永恒号</h1>
-<div id="sub">完整航行构型　·　V3.0</div>
+<div id="sub">全船漫游　·　V4.0</div>
 <div id="baseinfo"><div><strong>12</strong>外环舱段</div><div><strong>04</strong>停靠飞船</div></div>
-</div>
+<button id="board" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="12" r="6.1"/><path d="M12 6v12M4 11h2m12 0h2"/></svg>进入舱内</button></div>
 <section id="focus" class="caption" hidden>
 <button id="back" data-icon="return">返回全船</button>
 <div class="eyebrow"><i></i><span id="partCode"></span></div>
@@ -43,7 +43,7 @@
 <button class="primary" id="isolate" data-icon="box">单独查看</button>
 <button id="macro" data-icon="scan">局部特写</button>
 </div>
-</section>
+<button id="boardFocus" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="12" r="6.1"/><path d="M12 6v12M4 11h2m12 0h2"/></svg>进入舱内</button></section>
 <div id="microbar"><button id="returnFocus" data-icon="return" hidden>退出微距</button><span id="layers" aria-live="polite" hidden></span></div>
 <div id="tools" aria-label="模型导航">
 <button class="icon" id="zin" title="放大" aria-label="放大" data-icon="plus"></button>
@@ -70,6 +70,7 @@
 <div class="drawerTop"><span class="micro">VIEWER GUIDE</span><button class="icon" id="closeGuide" aria-label="关闭说明" data-icon="close"></button></div>
 <h2 id="guideTitle">如何观察永恒号</h2>
 <dl>
+<dt>漫游</dt><dd>进入舱内后拖动视角，用键盘或摇杆移动。打开舱图选择目的地。</dd>
 <dt>旋转</dt><dd>鼠标左键拖动，或单指滑动</dd>
 <dt>缩放</dt><dd>滚动鼠标滚轮，或双指捏合</dd>
 <dt>平移</dt><dd>按住右键拖动，或双指同向移动</dd>
@@ -79,8 +80,35 @@
 <dt>补光</dt><dd>点上方的补光按钮或按 L。再次操作恢复电影光照，视角不变。</dd>
 <dt>复位</dt><dd>按 R 重置视角，Esc 返回上一层</dd>
 </dl>
-<p>本作是《星际穿越》永恒号的非官方三维研究。以完整航行状态为参考，三孔端的用途、停靠支座、局部机械结构与窗后内景根据公开画面推演。</p>
+<p>本作是《星际穿越》永恒号的非官方三维研究。以完整航行状态为参考，三孔端的用途、停靠支座、局部机械结构与舱内分区根据公开画面推演。</p>
 </dialog>
+<section id="onboard" hidden aria-label="永恒号内部漫游">
+ <canvas id="walk" tabindex="0" aria-label="拖动改变视线，WASD 移动，E 操作，双击微距"></canvas>
+ <div class="vTop">
+  <div id="locator"><span id="sectionID">P12</span><div><strong id="zoneName">生活与通信</strong><small id="inertia"></small></div></div>
+  <div class="vBar"><button id="route">舱图</button><button id="lamp" aria-pressed="false">补光</button><button id="how" aria-label="漫游说明">?</button><button id="out">船外</button></div>
+ </div>
+ <div id="cross"></div>
+ <div id="travel"><span id="goal"></span><button id="halt">停止引导</button></div>
+ <div id="infoV" role="status"></div>
+ <div id="joy" aria-label="移动摇杆"><i></i></div>
+ <div id="walkFoot"><div><button id="drift">辅助抓握</button><button id="stop">抓稳</button></div><span id="tipV">W A S D 移动　拖动环视　E 操作　双击微距</span><button id="act" disabled>对准设备</button></div>
+ <div id="magnify" hidden><button id="less">−</button><span id="zoomV"></span><button id="more">＋</button><button id="normal">退出微距</button></div>
+ <div id="lift"><button id="rise">上升</button><button id="sink">下降</button></div>
+ <aside id="chart" hidden>
+  <div class="titleV"><b>舱内导航</b><button id="hideChart" aria-label="关闭舱图">×</button></div>
+  <p>选择舱位，沿实际通道前往。引导会开门，手动移动即可接管。</p>
+  <div id="ringV"></div><div id="keyV"><button data-pod="P12">P12　生活通信</button><button data-pod="P03">P03　转运梯道</button><button data-pod="P06">P06　休眠医疗</button><button data-pod="P09">P09　指挥导航</button></div>
+  <div id="boatV"></div><div id="routeText"></div>
+ </aside>
+ <aside id="tips" hidden>
+  <div class="titleV"><b>舱内漫游</b><button id="hideTips" aria-label="关闭说明">×</button></div>
+  <p>拖动环视，用 WASD、方向键或左侧摇杆移动。双击表面查看微距，用滚轮、双指或加减键变焦。</p>
+  <p>对准门框、灯控、驾驶座、屏幕或休眠罩，按 E 或轻触操作键。入座后可切换仪表，按 Q 或离座键起身。</p>
+  <p>从 P03 正中沿梯道上升，进入连接臂。失重区可朝视线方向前进。空格上升，按住 C 下降，F 在辅助抓握和惯性漂移间切换，X 抓稳。</p>
+  <p>舱图可引导你连续穿过各舱。L 切换检查补光，Esc 返回上一级。重力读数按旋转模型估算，隐藏舱室与支路为工程推演。</p>
+ </aside>
+</section>
 <noscript>请启用 JavaScript 以查看三维模型。</noscript>
 <script type="module" src="atlas.js"></script>
 </body></html>
