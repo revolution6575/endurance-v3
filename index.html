@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05090e">
 <meta name="description" content="自由查看《星际穿越》永恒号的完整环形结构、12 个外环舱段、中央枢纽和四艘停靠飞船，进入舱内漫游。非官方三维研究作品。">
-<title>永恒号 · ENDURANCE V4 — 三维飞船图鉴</title>
+<title>永恒号 · ENDURANCE V5 — 三维飞船图鉴</title>
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="atlas.css">
-<link rel="modulepreload" href="atlas.js">
-<link rel="preload" href="assets/layout.json" as="fetch" crossorigin>
-<link rel="preload" href="assets/fleet.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="atlas.css?v=5">
+<link rel="modulepreload" href="atlas.js?v=5">
+<link rel="preload" href="assets/layout.json?v=5" as="fetch" crossorigin>
+<link rel="preload" href="assets/fleet.bin?v=5" as="fetch" crossorigin>
 </head>
 <body>
 <main id="space" aria-label="永恒号三维交互模型与舱内漫游">
@@ -31,7 +31,7 @@
 <div id="index" class="caption">
 <div class="eyebrow"><i></i><span id="code">INTERSTELLAR</span></div>
 <h1 id="name">永恒号</h1>
-<div id="sub">全船漫游　·　V4.0</div>
+<div id="sub">全船漫游　·　V5.0</div>
 <div id="baseinfo"><div><strong>12</strong>外环舱段</div><div><strong>04</strong>停靠飞船</div></div>
 <button id="board" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="12" r="6.1"/><path d="M12 6v12M4 11h2m12 0h2"/></svg>进入舱内</button></div>
 <section id="focus" class="caption" hidden>
@@ -88,7 +88,21 @@
   <div id="locator"><span id="sectionID">P12</span><div><strong id="zoneName">生活与通信</strong><small id="inertia"></small></div></div>
   <div class="vBar"><button id="route">舱图</button><button id="lamp" aria-pressed="false">补光</button><button id="how" aria-label="漫游说明">?</button><button id="out">船外</button></div>
  </div>
- <div id="cross"></div>
+ <div id="cmd5"><button id="mini5" title="船载系统（B）">船载系统</button><button id="fault5" hidden>结束演练</button><button id="resume5" hidden>继续路线</button></div>
+<aside id="sys5" hidden aria-label="船载系统">
+  <div class="titleV"><div><small>ENDURANCE　/　05</small><h2>船载系统</h2></div><button id="closeSys5" aria-label="收起系统">×</button></div>
+  <div id="top5"><b id="sysState5">正常航行</b><span id="sysRead5"></span></div>
+  <div id="tabs5"></div>
+  <label id="region5">查看分区<select id="zone5" aria-label="查看分区"></select></label>
+  <div id="tele5"></div>
+  <div id="drillSetup5" hidden><label>异常情境<select id="case5"></select></label><label>影响区域<select id="target5"></select></label><button id="start5">开始独立演练</button></div>
+  <p class="minor5">数据为交互模拟值。普通航行保留通路，演练可随时结束。</p>
+</aside>
+<div id="turn5" hidden>
+ <div><strong id="turnIndicator5"></strong><span id="motion5"></span></div>
+ <div><button id="side5">换座</button><button id="sit5">入座</button><button id="roll5">翻转</button><button id="hold5">暂停</button><button id="home5">回正</button></div>
+</div>
+<div id="cross"></div>
  <div id="travel"><span id="goal"></span><button id="halt">停止引导</button></div>
  <div id="infoV" role="status"></div>
  <div id="joy" aria-label="移动摇杆"><i></i></div>
@@ -106,9 +120,10 @@
   <p>拖动环视，用 WASD、方向键或左侧摇杆移动。双击表面查看微距，用滚轮、双指或加减键变焦。</p>
   <p>对准门框、灯控、驾驶座、屏幕或休眠罩，按 E 或轻触操作键。入座后可切换仪表，按 Q 或离座键起身。</p>
   <p>从 P03 正中沿梯道上升，进入连接臂。失重区可朝视线方向前进。空格上升，按住 C 下降，F 在辅助抓握和惯性漂移间切换，X 抓稳。</p>
+  <p>按 B 或点「船载系统」查看七项系统。在「演练」页主动选择故障，点「结束演练」恢复原状。登陆艇前舱可换座、入座、翻转或回正，T 键转动或暂停。</p>
   <p>舱图可引导你连续穿过各舱。L 切换检查补光，Esc 返回上一级。重力读数按旋转模型估算，隐藏舱室与支路为工程推演。</p>
  </aside>
 </section>
 <noscript>请启用 JavaScript 以查看三维模型。</noscript>
-<script type="module" src="atlas.js"></script>
+<script type="module" src="atlas.js?v=5"></script>
 </body></html>
