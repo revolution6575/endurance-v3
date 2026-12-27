@@ -309,3 +309,41 @@ body.part #desc{font-size:16px;line-height:1.66}
 @media(max-height:500px){#onboard #turn5{left:auto;right:max(10px,env(safe-area-inset-right));bottom:61px;transform:none}#onboard #travel{top:61px;left:auto;transform:none;right:10px}#onboard.rotary #joy{bottom:65px}}
 @media(max-width:370px){#onboard #turn5 button{padding:0 7px;font-size:13px}#onboard .vBar button{padding:0 6px}#onboard #sectionID{font-size:13px}}
 
+
+#orbitPanel{position:absolute;z-index:5;left:var(--g);top:calc(max(var(--y),env(safe-area-inset-top)) + 56px);font-size:14px}
+#orbitMenu,#orbitTray{background:#09131fef;border:1px solid #99afc437;border-radius:11px;box-shadow:0 9px 26px #0003}
+#orbitMenu{display:flex;height:38px;padding:0 13px;gap:10px;align-items:center;letter-spacing:.02em;color:#d6e3eb;font-size:14px}
+#orbitMenu[disabled]{visibility:hidden}
+#orbitMenu b,#gravity6{font:400 14px Mono,monospace;color:#ffcf8a}
+#orbitMenu i{height:14px;width:1px;background:#86a6c35e}
+#ringNeedle{color:#ffcc83}
+#orbitMenu:hover,#orbitMenu[aria-expanded=true]{border-color:#e1ba7f94;background:#112435}
+#orbitTray{position:absolute;top:48px;left:0;width:min(321px,calc(100vw - var(--g) * 2));padding:16px 18px 18px;max-height:calc(100dvh - 156px);overflow:auto;touch-action:pan-y;box-shadow:0 16px 50px #020812aa;backdrop-filter:blur(18px)}
+.control6,.toggle6{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.control6 strong{font-weight:550;color:#edf7ff}
+.control6:first-child strong{font-size:18px;letter-spacing:.04em}
+.control6 span,#orbitTray p{font-size:14px;color:#b5c5d5}
+#orbitTray p{margin:13px 0 0;line-height:1.68}
+#orbitClose{font-size:23px;color:#c8d6e2;background:transparent;border:none;height:34px;width:35px}
+#gravity6{display:block;margin:3px 0 18px;padding-bottom:14px;border-bottom:1px solid #a5bbd332;white-space:nowrap;font-size:13px}
+.toggle6{margin:9px 0 15px;padding:3px;background:#030a13;border-radius:10px}
+.toggle6 button{flex:1;height:38px;color:#ccd8e5;padding:0 4px;background:transparent;border-radius:7px;font-size:14px}
+.toggle6 button[aria-pressed=true]{color:#ffd397;background:#322c26}
+#onboard #qInside{font-size:14px}
+#cmd5{max-width:calc(100vw - 26px)}
+@media(max-width:700px){#orbitPanel{top:calc(max(var(--y),env(safe-area-inset-top)) + 52px)}
+#orbitMenu{height:38px;padding:0 10px;gap:8px}
+body.part #orbitMenu b,body.part #orbitMenu i{display:none}
+.toggle6 button{height:44px}
+#onboard #qInside{font-size:13px}}
+@media(max-height:505px){#orbitPanel{top:58px}#orbitTray{top:41px;max-height:calc(100dvh - 109px)}#orbitMenu{height:34px}}
+@media(max-width:355px){#orbitMenu b,#orbitMenu i{display:none}#onboard #qInside{padding:0 6px}}
+@media(min-width:701px) and (max-height:816px){#orbitTray p{display:none}#orbitTray .toggle6:last-of-type{margin-bottom:0}}
+@media(max-width:700px) and (orientation:portrait),(max-width:540px){
+ body.part:not(.detail) #orbitPanel{left:auto;right:var(--g);top:calc(max(var(--y),env(safe-area-inset-top)) + 48px)}
+ body.part:not(.detail) #orbitTray{left:auto;right:0}
+ body.part:not(.detail) #microbar{display:none}
+ body.part:not(.detail) #back{height:38px;min-width:96px}
+ body.part:not(.detail) #orbitMenu{min-width:100px}
+}
+@media(orientation:landscape) and (max-height:515px) and (min-width:541px){body.part #orbitPanel{left:auto;right:var(--g)}body.part #orbitTray{left:auto;right:0}}
