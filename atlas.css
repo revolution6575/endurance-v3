@@ -347,3 +347,148 @@ body.part #orbitMenu b,body.part #orbitMenu i{display:none}
  body.part:not(.detail) #orbitMenu{min-width:100px}
 }
 @media(orientation:landscape) and (max-height:515px) and (min-width:541px){body.part #orbitPanel{left:auto;right:var(--g)}body.part #orbitTray{left:auto;right:0}}
+
+#app7,#shop7{--tint:#72dccd;--a7:#f7c37d;--ink7:#c5d3de;--line7:#829ca440;font:14px/1.48 Sans,system-ui,"Microsoft YaHei",sans-serif;color:#e9f2f5;pointer-events:none;position:absolute;inset:0;z-index:17}
+#app7 button,#shop7 button,#app7 input,#app7 summary,#shop7 input{touch-action:manipulation;cursor:pointer}
+#app7 button,#shop7 button,#app7 select,#shop7 select,#shop7 input[type=search]{background:#142431d9;border:1px solid var(--line7);border-radius:8px;padding:8px 12px;min-height:37px;letter-spacing:.02em;line-height:1.2;font-size:14px;color:#dae6ef;text-shadow:none;transition:background .16s,color .16s,border-color .16s}
+#app7 .primary7,#shop7 .primary7{background:var(--a7);color:#151e23;border-color:#ffe0a6;font-weight:640}
+#app7 .primary7:hover,#shop7 .primary7:hover{background:#ffdaa3;color:#0b151a}
+#app7 button:hover,#shop7 button:hover,#app7 [aria-pressed=true],#shop7 [aria-pressed=true],#app7 button[aria-expanded=true]{background:#183635;color:var(--tint);border-color:#74d7c578}
+#app7 :disabled,#shop7 :disabled{opacity:.38;cursor:default}
+#short7{pointer-events:auto;display:flex;align-items:center;gap:6px;position:absolute;top:calc(max(var(--y),env(safe-area-inset-top)) + 56px);right:var(--g)}
+#short7 button{background:#08121ee8;padding:9px 12px;gap:8px}
+#short7 #console7{color:var(--a7)}
+#short7 svg,#shop7 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#short7 #down7{padding:8px 10px}
+#ticker7,#guideHUD7{position:absolute;left:50%;transform:translateX(-50%);background:#05111ef5;box-shadow:0 7px 25px #0004;border:1px solid #6fc3ba56;border-radius:8px;text-align:center;color:var(--tint);padding:8px 13px;white-space:pre-wrap;font:13px/1.6 Mono,monospace;top:16%;max-width:64vw}
+#ticker7{top:auto;bottom:14%;z-index:5}
+.pane7{position:absolute;right:var(--g);top:calc(max(var(--y),env(safe-area-inset-top)) + 104px);border:1px solid #708a9f5e;border-radius:14px;width:min(347px,calc(100vw - 26px));padding:16px 17px;background:linear-gradient(135deg,#101f2bf7,#09131dfc 55%,#09141ffb);box-shadow:0 20px 50px #01061066;max-height:calc(100dvh - 161px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto;scrollbar-width:thin;scrollbar-color:#547185 transparent}
+#app7 .x7,#shop7 .x7{font:23px/20px sans-serif;min-height:32px;width:32px;padding:4px;background:transparent;border-color:transparent}
+.row7,.line7{display:flex;align-items:center;gap:6px}
+.row7{justify-content:space-between;margin:12px 0 5px}
+.top7{margin:0 0 12px}
+.top7 strong{font-size:18px;font-weight:600;letter-spacing:.06em}
+#app7 small,#shop7 small{font:12px Mono,monospace;color:#8aaabd}
+#clock7{margin-left:auto}
+#app7 .line7 button,#shop7 .line7 button{flex:1;white-space:nowrap;padding:7px 4px;min-width:0;font-size:13px}
+#tabs7 button{font-family:Mono,monospace}
+#tabs7 button:first-child{flex:1.25}
+#title7{font-size:15px;font-weight:510}
+#phase7{color:var(--tint);font-size:14px}
+#scope7{display:grid;grid-template-columns:44% 1fr;align-items:center;border-block:1px solid #bde2ff24;background:#01091269;margin-top:10px}
+#radar7{width:100%;aspect-ratio:340/272}
+#data7{padding:7px 4px}
+#data7 div,#read7 div{display:flex;justify-content:space-between;align-items:center;color:#98afc1;font-size:12px;padding:3px 0}
+#data7 i,#read7 i,#app7 output,#shop7 output,#dock7{font:12px/1.5 Mono,monospace;color:#e3f1fb}
+#app7 output,#shop7 output{color:var(--a7);font-size:13px}
+#fuel7{height:3px;background:#455666}
+#fuel7 i{display:block;height:100%;background:#78ceba}
+#app7 input[type=range],#shop7 input[type=range]{appearance:auto;display:block;width:100%;margin:2px 0 8px;accent-color:#f4bb76;height:22px;pointer-events:auto;touch-action:none}
+#boat7,#app7 .more7,#shop7 .more7{margin-top:12px}
+#dock7{color:#89c6c0;white-space:pre-wrap;margin-top:7px}
+#log7,#guide7,#app7 p,#shop7 p,#app7 summary{font:13px/1.6 Sans,system-ui,sans-serif;color:#acc0cc;letter-spacing:.01em;margin:10px 0;white-space:pre-wrap}
+#log7{color:#c5d7dd;min-height:1em}
+#app7 #guide7{color:#ffcf86}
+#app7 summary{color:var(--tint)}
+#download7 select,#download7 button.primary7,#shop7 select,#shop7 input[type=search]{width:100%;min-width:0}
+#app7 select,#shop7 select{background-color:#0e1d29}
+#progress7{width:100%;accent-color:#6bd1ba;height:9px}
+#app7 .flightKeys7,#middle7{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,43px);gap:4px;pointer-events:auto}
+#navL7{left:16px}#navR7{right:16px}
+#guideHUD7{top:27%;color:#b0f2de}
+#app7 .flightKeys7 button{touch-action:none;font:16px Mono,monospace;min-height:42px;padding:3px;background:#091d29ed}
+#app7 .flightKeys7 button:active{background:#51514d}
+#middle7{display:flex;left:50%;transform:translateX(-50%);gap:5px}
+body.drive7 #hud,body.drive7 #index,body.drive7 #focus,body.drive7 #joy,body.drive7 #walkFoot,body.drive7 #turn5,body.drive7 #tools{display:none!important}
+body:has(#onboard:not([hidden])) #short7{top:60px;right:14px}
+body:has(#chart:not([hidden])) #short7,body:has(#sys5:not([hidden])) #short7,body:has(#tips:not([hidden])) #short7,body:has(#drawer.open) #short7,body:has(#guide[open]) #short7{display:none}
+body:has(.pane7:not([hidden])) #tools{visibility:hidden}
+@media(max-width:760px),(max-height:560px){
+#short7{gap:4px;top:calc(max(var(--y),env(safe-area-inset-top)) + 97px);left:var(--g);right:auto}
+#short7 button{padding:7px 10px;min-height:35px;gap:6px;font-size:13px}
+#short7 svg{width:16px;height:16px}
+body:has(#onboard:not([hidden])) #short7{top:110px;left:12px;right:auto}
+.pane7{top:auto;bottom:7px;max-height:60dvh;width:min(365px,calc(100vw - 14px));padding:12px 15px;right:7px}
+#app7 .line7 button{min-height:37px}
+#app7 #guideHUD7{max-width:99%;width:max-content;top:31%;padding:6px 10px}
+#app7 .flightKeys7{grid-template-columns:repeat(3,37px);gap:3px}
+#navL7{left:7px}#navR7{right:7px}
+#middle7{flex-direction:column}#middle7 button{min-height:35px;font-size:12px;padding:4px 7px}
+#ticker7{bottom:16%;width:max-content;max-width:94%}
+}
+@media(orientation:landscape) and (max-height:535px){#short7{top:56px;right:var(--g);left:auto}body.part #short7{left:auto;top:100px}body:has(#onboard:not([hidden])) #short7{top:57px;left:auto;right:13px}
+.pane7{max-height:calc(100dvh - 14px)}#middle7{flex-direction:row}#app7 #guideHUD7{top:44%}}
+@media(max-width:350px){#short7 button{padding:6px 7px}}
+
+body:has(#onboard:not([hidden])) #short7{top:80px}body:has(#onboard:not([hidden])) .pane7{top:125px;max-height:calc(100dvh - 142px)}
+@media(max-width:800px){body:has(#onboard:not([hidden])) #short7{left:12px;right:auto;top:110px}body:has(#onboard:not([hidden])) .pane7{top:auto;max-height:58dvh}}
+@media(max-height:490px){body:has(#onboard:not([hidden])) #short7{top:98px;right:11px;left:auto}body:has(#onboard:not([hidden])) .pane7{max-height:90dvh}}
+
+#app7{z-index:38}
+body:has(#orbitTray:not([hidden])) #short7,body:has(#drawer:not([hidden])) #short7,body:has(#magnify:not([hidden])) #short7{visibility:hidden}
+#app7 #maintenance7{position:absolute;top:24%;left:14px;color:#ffcb87;pointer-events:auto;background:#182332}
+#shop7 .workPanel7{flex-wrap:wrap}
+#shop7 #bench7{white-space:nowrap}
+#app7 select,#shop7 select{appearance:none;padding-right:25px;background-image:linear-gradient(45deg,transparent 50%,#c1d3da 50%),linear-gradient(135deg,#c1d3da 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+
+#shop7{position:fixed;z-index:64;pointer-events:auto;inset:0;background:radial-gradient(ellipse at 63% 46%,#203544,#0b1823 49%,#060f18 80%);display:grid;grid-template-columns:clamp(278px,23vw,355px) 1fr;grid-template-rows:auto 1fr;font-family:Orbit,system-ui,"Microsoft YaHei",sans-serif}
+#shop7>*{min-width:0;min-height:0}
+#shopBar7{grid-column:1/-1;padding:16px clamp(14px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#060f17ed;border-bottom:1px solid #7f98ae3d}
+#shopBar7>div{display:flex;gap:12px;align-items:center}
+#shopBar7 img{width:32px}
+#shopBar7 strong{font-size:18px;font-weight:530}
+#shopBar7 small{padding-left:13px;border-left:1px solid #6ea4bb4d;color:#90b3c7;letter-spacing:2px}
+#shop7 #shopTime7{color:#92e1cc;border-color:#76b9b76b}
+#tree7{padding:18px 17px;display:flex;gap:10px;min-height:0;flex-direction:column;overflow:auto;background:#09141ded;border-right:1px solid #6d859f4a;touch-action:pan-y}
+#tree7 .cap7,#canvas7 .cap7{font:12px Mono,monospace;color:var(--a7);letter-spacing:1.7px}
+#tree7 label{color:#8eabba;font-size:13px}
+#tree7 select{margin-top:5px}
+#shop7 #choosePart7{display:flex;flex-direction:column;overflow:auto;min-height:136px;flex:1;scrollbar-width:thin;scrollbar-color:#516c7b transparent;gap:1px}
+#shop7 #choosePart7 button{text-align:left;justify-content:space-between;border:1px solid transparent;background:#0d1b26;border-radius:4px;padding:7px 8px;min-height:34px;font-size:13px}
+#shop7 #choosePart7 button.active{background:#263239;color:#ffd495;border-color:#dfb06c8a}
+#shop7 #choosePart7 button:hover{border-color:#75c4b7}
+#shop7 #choosePart7 button.removed{opacity:.68;color:#e68f60}
+#shop7 #choosePart7 i{font:12px Mono,monospace;color:#88abba}
+#tree7 .row7{margin:0}
+#canvas7{position:relative;overflow:hidden;background-image:radial-gradient(#a3cde21c .9px,transparent 1px);background-size:22px 22px}
+#canvas7 canvas{width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#canvas7 canvas:active{cursor:grabbing}
+#unitText7{position:absolute;top:20px;left:25px;max-width:75%;pointer-events:none;text-shadow:0 2px 10px #000;font-size:14px;color:#b5cad8}
+#unitText7 b{font-size:22px;letter-spacing:.035em;font-weight:500;color:#e9f4fa;display:block;margin:4px 0}
+#shop7 .side7{display:flex;flex-direction:column;position:absolute;right:18px;top:24px;gap:6px}
+#shop7 .side7 button{background:#091926e6;min-width:39px}
+#shopActions7{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:min(565px,94%);background:#09131fea;border:1px solid #708a9f5e;box-shadow:0 10px 35px #0003;border-radius:13px;padding:13px 18px}
+#shopActions7 .row7{margin:0}
+#shop7 #info7{margin:6px 0 0;color:#adc4d3;font-size:13px}
+#shop7 #workNote7{color:#fad39c;line-height:1.5;font-size:13px;margin:6px 0 0}
+#shop7 #work7{color:var(--a7)}
+#shop7 #work7[aria-pressed=true]{color:#183232;background:#93dacf}
+#shop7 .workPanel7{display:flex;gap:5px}
+#shop7 .workPanel7 button{font-size:13px;flex:1;padding:6px}
+#shop7 .tight7{font:12px Mono,monospace;color:#91b3c6}
+#shop7 .zoneBadge{color:var(--tint)}
+#shop7 #left7,#shop7 #right7{min-height:28px;padding:3px 10px}
+#shop7 #detailPos{display:none}
+@media(max-width:810px){
+ #shopBar7 small{display:none}
+ #shop7{grid-template-columns:250px 1fr}
+ #shopBar7{padding:9px 13px}
+ #shop7 #shopActions7{padding:9px 11px;bottom:10px}
+ #shop7 #unitText7{left:12px;top:10px}
+ #shop7 #unitText7 b{font-size:16px}
+ #shop7 .side7{right:8px;top:12px}
+ #shop7 #shopBar7 button{padding:7px 9px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #shop7{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ #shop7 #tree7{width:min(91%,343px);position:absolute;left:0;top:58px;bottom:0;z-index:3;background:#0a151ffb;box-shadow:30px 20px 90px #0009;padding:13px;transition:transform .18s}
+ #shop7 #tree7:not(.show){transform:translateX(-101%);box-shadow:none;pointer-events:none}
+ #shop7 #detailPos{display:flex;padding:5px 9px}
+ #shopBar7 img,#shopBar7 strong{display:none}
+ #shopBar7>div{gap:6px}
+ #shopBar7{gap:4px}
+ #shop7 #shopBar7 button{font-size:12px;padding:6px 8px}
+ #shop7 .line7 button{font-size:12px}
+ #unitText7{max-width:76%}
+}
+@media(max-height:510px){#tree7{padding:9px;gap:4px}#shop7 #choosePart7{min-height:89px}#shop7 #unitText7 b{margin:0;font-size:14px}#shop7 #shopActions7{padding:6px 9px;bottom:4px}#shop7 #shopActions7 button{min-height:30px}#shop7 #info7{font-size:11px}#shop7 #shopActions7 input{margin:0;height:16px}#shopBar7{padding:5px 11px}#shop7 .side7 button{min-width:25px;min-height:28px;padding:5px}#shop7 #unitText7 .cap7{display:none}}
